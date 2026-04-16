@@ -1,0 +1,43 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="using:MainGUI"
+        mc:Ignorable="d" d:DesignWidth="600" d:DesignHeight="400"
+        x:Class="MainGUI.LogWindow"
+        x:DataType="local:LogService"
+        Title="상세 로그 창" Width="600" Height="400">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- 상단 헤더 영역 -->
+    <DockPanel Grid.Row="0" Margin="10">
+
+        <!-- 오른쪽 복사 버튼 -->
+        <Button Content="전체 복사"
+                DockPanel.Dock="Right"
+                Command="{Binding CopyAllLogsCommand}"
+                Padding="10,4"/>
+
+        <!-- 왼쪽 제목 -->
+        <TextBlock Text="실시간 엔진 로그"
+                   FontWeight="Bold"
+                   FontSize="16"
+                   VerticalAlignment="Center"/>
+
+    </DockPanel>
+        <ListBox Grid.Row="2" ItemsSource="{Binding Logs}" Margin="5">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <StackPanel Orientation="Horizontal" Spacing="10" Margin="2">
+                        <TextBlock Text="{Binding Timestamp}" Foreground="Gray" FontSize="12" VerticalAlignment="Center"/>
+                        <TextBlock Text="|" Foreground="LightGray" VerticalAlignment="Center"/>
+                        <TextBlock Text="{Binding Level}" FontWeight="Bold" Width="50" VerticalAlignment="Center"/>
+                        <SelectableTextBlock Text="{Binding Message}"
+                     TextWrapping="Wrap"
+                     VerticalAlignment="Center"/>
+                    </StackPanel>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+    </Grid>
+</Window>

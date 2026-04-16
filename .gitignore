@@ -1,0 +1,7 @@
+//파일
+.vsxode/
+bin/
+obj/
+output/
+output
+*.sln

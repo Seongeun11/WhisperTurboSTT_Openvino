@@ -1,0 +1,93 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="MainGUI.App"
+             xmlns:local="using:MainGUI"
+
+             RequestedThemeVariant="Light">
+             <!--xmlns:fluent="clr-namespace:Avalonia.Themes.Fluent;assembly=Avalonia.Themes.Fluent"/-->
+            
+             <!-- 배경화면 하얀색 -->    
+             <!-- "Default" ThemeVariant follows system theme variant. "Dark" or "Light" are other available options. -->
+
+    <Application.DataTemplates>
+        <local:ViewLocator/>
+    </Application.DataTemplates>
+  
+    <Application.Styles>
+        <!-- FluentTheme 제거 -->
+        <!--SimpleTheme/-->
+<!--FluentTheme/-->
+        <FluentTheme/>
+          
+        <!--텍스트박스 테두리 검정-->
+
+        <!-- ========================= -->
+
+
+    <!-- ========================= -->
+        <!-- 전역 TextBlock 테두리 -->
+        <!-- ========================= -->
+
+        <Style Selector="Border.textblock-border">
+            <Setter Property="BorderBrush" Value="Black"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="Padding" Value="4"/>
+        </Style>
+
+        <!-- TextBlock 기본 스타일 -->
+        <Style Selector="TextBlock">
+            <Setter Property="Foreground" Value="Black"/>
+        </Style>   
+    <!-- TextBox 완전 검정 테두리 고정 -->
+    <!-- ========================= -->
+
+    <Style Selector="TextBox">
+    <Setter Property="BorderThickness" Value="1"/>
+    <Setter Property="BorderBrush" Value="Red"/>
+    <Setter Property="Background" Value="Red"/>
+    <Setter Property="Foreground" Value="White"/>
+</Style>
+
+<!-- 내부 Border까지 강제 -->
+<Style Selector="TextBox /template/ Border">
+    <Setter Property="BorderBrush" Value="Red"/>
+    <Setter Property="Background" Value="Red"/>
+</Style>
+
+    <!-- ========================= -->
+    <!-- Button 스타일 -->
+    <!-- ========================= -->
+
+    <Style Selector="Button">
+        <Setter Property="Background" Value="#F0F0F0"/>
+        <Setter Property="Foreground" Value="Black"/>
+        <Setter Property="BorderBrush" Value="#020202"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <Style Selector="Button:pointerover">
+        <Setter Property="Background" Value="#AAAAAA"/>
+        <Setter Property="BorderBrush" Value="#020202"/>
+    </Style>
+
+    <Style Selector="Button:pressed">
+        <Setter Property="Background" Value="#888888"/>
+        <Setter Property="BorderBrush" Value="#020202"/>
+    </Style>
+
+    <!-- ========================= -->
+    <!-- 기본 텍스트 색상 -->
+    <!-- ========================= -->
+
+    <Style Selector="TextBlock">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+
+    <Style Selector="Label">
+        <Setter Property="Foreground" Value="Black"/>
+    </Style>
+
+
+    </Application.Styles>
+</Application>

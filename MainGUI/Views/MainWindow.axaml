@@ -1,0 +1,86 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:MainGUI.ViewModels"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+        x:Class="MainGUI.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Icon="/Assets/avalonia-logo.ico"
+        Width="500" Height="330"
+        MinWidth="500"
+        MinHeight="380"
+        Title="WhisperTurboSTT">
+        <!--Background="#ff00ff"-->
+
+
+ 
+
+<StackPanel HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                Margin="20"
+                Spacing="15">
+                <!--로딩바-->
+          <ProgressBar Height="10" 
+                 Margin="0,10"
+                 Minimum="0" 
+                 Maximum="100" 
+                 Value="{Binding ProgressValue}"
+                 IsIndeterminate="{Binding IsProcessing}" 
+                 
+                 Foreground="DodgerBlue"
+                 ShowProgressText="False"/>
+      
+        <!--프로그램 설명 텍스트-->
+        <Border Classes="textblock-border">
+            <TextBlock Text="동영상을 선택하고 실행버튼을 누르면 음성을 텍스트로 추출합니다.&#x0a;이 프로그램은 인텔 내장그래픽만 지원합니다."      
+            TextWrapping="Wrap"
+            HorizontalAlignment="Center"
+            MinHeight="20"
+            
+         ScrollViewer.VerticalScrollBarVisibility="Auto"/>
+         </Border>
+
+<!-- 경로 출력 텍스트-->
+        <Border Classes="textblock-border">
+                 <TextBlock Text="{Binding InputPath}"
+                 HorizontalAlignment="Center"
+                   TextWrapping="Wrap"
+                   MaxHeight="50" 
+                   FontSize="14"/>
+        </Border>
+<!-- 상태 ,대기중-->
+<Border Classes="textblock-border">
+        <TextBlock Text="{Binding StatusText}"
+            FontSize="18"
+            MinHeight="120"
+            MaxHeight="120"
+            TextWrapping="Wrap"
+            HorizontalAlignment="Center"/>
+        </Border>
+<StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="10">
+    
+<!-- 파일 선택 -->
+        <Button Content="파일 선택"
+                Command="{Binding SelectFileCommand}"
+                IsEnabled="{Binding CanExecute}"
+                
+                HorizontalAlignment="Center"
+                Width="100"/>
+                
+<!-- 실행 -->
+<Button Content="실행 버튼"
+                
+                IsEnabled="{Binding CanExecute}"
+                HorizontalAlignment="Center"
+                Command="{Binding RunCommand}"
+                Width="100"/>
+<Button Content="로그 보기" 
+                HorizontalAlignment="Center"
+                Command="{Binding OpenLogWindowCommand}"
+                Width="100"/>
+</StackPanel>
+
+    </StackPanel>
+    
+</Window>
